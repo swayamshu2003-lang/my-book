@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enchanted Archives</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="welcome-popup" class="popup-overlay" style="display: none;">
+        <div class="glass-card">
+            <h1 id="welcome-text"></h1>
+            <button onclick="closePopup()" class="magic-btn">BEGIN JOURNEY</button>
+        </div>
+    </div>
+
+    <div id="login-screen" class="auth-container">
+        <div id="login-box" class="glass-card">
+            <h1>✨ Archives</h1>
+            <input type="text" id="username" placeholder="Guardian Name">
+            <input type="password" id="password" placeholder="Secret Key">
+            <button onclick="attemptLogin()" class="magic-btn">ENTER REALM</button>
+            <p>New? <a href="javascript:void(0)" onclick="toggleAuth()">Create Profile</a></p>
+        </div>
+
+        <div id="signup-box" class="glass-card" style="display: none;">
+            <h1>📜 New Scroll</h1>
+            <input type="text" id="reg-user" placeholder="Choose Guardian Name">
+            <input type="password" id="reg-pass" placeholder="Set Secret Key">
+            <button onclick="registerUser()" class="magic-btn">CREATE PROFILE</button>
+            <p>Known? <a href="javascript:void(0)" onclick="toggleAuth()">Back to Login</a></p>
+        </div>
+    </div>
+
+    <div id="main-app" style="display: none;">
+        <nav class="glass-nav">
+            <span id="user-display">Guardian: Unknown</span>
+            <button onclick="location.reload()" class="magic-btn">LEAVE</button>
+        </nav>
+
+        <div class="world-quote-container glass-card">
+            <h2 style="font-size: 0.8rem; opacity: 0.6; letter-spacing: 3px;">📜 WORLD ANNOUNCEMENT</h2>
+            <div class="typewriter-base">
+                <h1 id="live-quote">Gathering the stars...</h1>
+            </div>
+        </div>
+        
+        <div class="content-wrapper">
+            <div class="side-panel">
+                <section class="glass-card">
+                    <h2>✍️ Write Tale</h2>
+                    <input type="text" id="bookTitle" placeholder="Scroll Title">
+                    <textarea id="bookContent" placeholder="Your story..."></textarea>
+                    <button onclick="publishBook()" class="magic-btn">PUBLISH</button>
+                </section>
+                <section class="glass-card">
+                    <h2>📤 Upload File</h2>
+                    <input type="text" id="fileTitle" placeholder="File Name">
+                    <input type="file" id="fileInput">
+                    <div class="button-group">
+                        <button onclick="uploadFile()" class="magic-btn">UPLOAD</button>
+                        <button onclick="cancelUpload()" class="magic-btn cancel-btn">CANCEL</button>
+                    </div>
+                </section>
+            </div>
+
+            <div class="main-panel">
+                <div class="header-flex">
+                    <h2>📚 The Galaxy Library</h2>
+                    <button onclick="summonScrollOfFate()" class="magic-btn fate-btn">🎲 SCROLL OF FATE</button>
+                </div>
+                <div id="book-grid" class="grid"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="reading-page" style="display: none;">
+        <nav class="glass-nav">
+            <button onclick="backToHome()" class="magic-btn">🏠 BACK TO SHELVES</button>
+            <h1 id="read-title" style="margin: 0; font-family: 'Cinzel Decorative';"></h1>
+        </nav>
+        <div class="reader-view-container">
+            <div class="glass-card reader-content full-page-reader">
+                <p id="read-author" style="text-align: center; font-weight: bold; opacity: 0.7;"></p>
+                <div id="read-body" class="scroll-text"></div>
+
+                <hr style="border: 0; border-top: 1px solid rgba(0,0,0,0.1); margin: 40px 0;">
+                
+                <div class="feedback-area">
+                    <h2 style="font-family: 'Cinzel Decorative'; color: #1a1a1a;">✨ Reader Feedback</h2>
+                    <div id="feedback-list"></div>
+                    
+                    <div class="feedback-input-group" style="margin-top: 30px;">
+                        <textarea id="feedbackText" placeholder="Leave your mark on this tale..." style="background: #fff; color: #333; border: 1px solid #ccc;"></textarea>
+                        <button onclick="submitFeedback()" class="magic-btn" style="background: #0a0a0c; color: #ffcc33; width: auto; padding: 10px 40px;">SEND FEEDBACK</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="new.js"></script>
+</body>
+</html>
+
